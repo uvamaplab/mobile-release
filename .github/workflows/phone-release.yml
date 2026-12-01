@@ -1,4 +1,4 @@
-name: Expo release
+name: Phone release
 
 # Builds an Expo app for iOS and Android, signs it for the stores and uploads it for internal
 # testing: iOS to App Store Connect, where the build appears in TestFlight, and Android to Google
