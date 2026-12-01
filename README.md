@@ -7,7 +7,7 @@ A shared GitHub Actions workflow that builds an Expo app for iOS and Android, si
 
 It builds on the lab's self-hosted Mac when that is online, and on GitHub's runners when it is not.
 
-[`.github/workflows/expo-release.yml`](.github/workflows/expo-release.yml) is the workflow. Its header explains what each step does and why.
+[`.github/workflows/phone-release.yml`](.github/workflows/phone-release.yml) is the workflow. Its header explains what each step does and why.
 
 ## Using it in an app
 
@@ -30,7 +30,7 @@ permissions:
 
 jobs:
   release:
-    uses: uvamaplab/mobile-release/.github/workflows/expo-release.yml@v1
+    uses: uvamaplab/mobile-release/.github/workflows/phone-release.yml@v2
     with:
       build-number-offset: 100
     secrets: inherit
@@ -74,7 +74,7 @@ These are shared by every app. Each new app repository has to be added to them:
 
 - **Organization secrets:** `IOS_CERTIFICATE_BASE64`, `IOS_CERTIFICATE_PASSWORD`, `APP_STORE_CONNECT_PRIVATE_KEY`, `APP_STORE_CONNECT_KEY_ID`, `APP_STORE_CONNECT_ISSUER_ID` and `RUNNER_STATUS_TOKEN`.
 - **Organization variables:** `GOOGLE_PLAY_WORKLOAD_IDENTITY_PROVIDER`, `GOOGLE_PLAY_SERVICE_ACCOUNT`, `IOS_RUNNER` and `ANDROID_RUNNER`.
-- **Runner group:** the group the Mac's runners belong to. It must allow the app's repository, and this workflow (`uvamaplab/mobile-release/.github/workflows/expo-release.yml@refs/tags/v1`). An app the group doesn't allow waits in the queue instead of falling back to GitHub's runners.
+- **Runner group:** the group the Mac's runners belong to. It must allow the app's repository, and this workflow (`uvamaplab/mobile-release/.github/workflows/phone-release.yml@refs/tags/v2`). An app the group doesn't allow waits in the queue instead of falling back to GitHub's runners.
 
 `RUNNER_STATUS_TOKEN` is a fine-grained token with the organization permission "Self-hosted runners: read". The workflow uses it to see whether the Mac is online.
 
@@ -93,10 +93,10 @@ These are shared by every app. Each new app repository has to be added to them:
 
 ## Changing the workflow
 
-Apps use the `v1` tag.
+Apps use the `v2` tag. The `v1` tag stays where it is: there the file is `.github/workflows/expo-release.yml`, and an app that calls that path keeps working until it moves to `phone-release.yml@v2`.
 
 - **To test a change**, call it from an app's branch at `@<branch>` or `@<sha>`.
-- **To release a compatible change**, move `v1` to it. Every app then picks it up on its next run.
-- **For a change that needs callers to change**, start a `v2` tag instead.
+- **To release a compatible change**, move `v2` to it. Every app on `v2` then picks it up on its next run.
+- **For a change that needs callers to change**, start a `v3` tag instead.
 
 Also add the tested refs to the runner group's allowed workflows. Otherwise test runs can't use the Mac.

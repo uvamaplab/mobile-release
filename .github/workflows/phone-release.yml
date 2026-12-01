@@ -16,7 +16,7 @@ name: Expo release
 #     id-token: write
 #   jobs:
 #     release:
-#       uses: uvamaplab/mobile-release/.github/workflows/expo-release.yml@v1
+#       uses: uvamaplab/mobile-release/.github/workflows/phone-release.yml@v2
 #       with:
 #         build-number-offset: 100
 #       secrets: inherit
